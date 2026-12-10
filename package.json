@@ -1,0 +1,26 @@
+{
+  "name": "blobo-dsh",
+  "version": "0.1.0",
+  "description": "Blobo desktop pet bridge plugin for DeepSeek Harness (DSH)",
+  "type": "module",
+  "main": "index.js",
+  "files": ["index.js", "cordis.patch.yml"],
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "dsh",
+    "cordis",
+    "blobo",
+    "desktop-pet"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zhouyao/dsh-plugin-blobo.git"
+  },
+  "homepage": "https://github.com/zhouyao/dsh-plugin-blobo",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}
