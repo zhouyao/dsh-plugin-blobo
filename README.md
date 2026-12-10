@@ -29,8 +29,10 @@ When the agent thinks, the pet walks. When it waits for your approval, the pet s
 
 ### From the command line
 
+Run the DSH plugin CLI with the same GitHub address:
+
 ```bash
-dash plugin --profile web add github:zhouyao/dsh-plugin-blobo#main
+npx @deepseek-ai/dsh plugin --profile web add github:zhouyao/dsh-plugin-blobo#main
 ```
 
 Replace `web` with the profile you actually run, then restart DSH.
