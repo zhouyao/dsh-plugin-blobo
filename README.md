@@ -15,7 +15,7 @@ When the agent thinks, the pet walks. When it waits for your approval, the pet s
 ## Requirements
 
 - DeepSeek Harness (developer preview) with plugin support.
-- Blobo running on the same machine. The bridge listens on `http://127.0.0.1:27422/event`.
+- Blobo running on the same machine. The bridge listens on `http://127.0.0.1:31820/event`.
 - A pet deployed in the Blobo slot bound to the `dsh` source.
 
 ## Install
@@ -51,14 +51,14 @@ The plugin has two optional settings, both read from the entry's `config` in you
 
 | Option | Default | Meaning |
 | --- | --- | --- |
-| `port` | `27422` | Blobo bridge port. The `BLOBO_PORT` environment variable is used when the option is absent. |
+| `port` | `31820` | Blobo bridge port. The `BLOBO_PORT` environment variable is used when the option is absent. |
 | `includeSubagents` | `false` | Report subagent sessions too. Off by default so the pet follows the main agent only. |
 
 ```yaml
 - id: blobo-dsh
   name: blobo-dsh
   config:
-    port: 27422
+    port: 31820
     includeSubagents: false
 ```
 
@@ -84,7 +84,7 @@ While a turn is active the plugin reposts the last state every 25 seconds, so Bl
 Check that the bridge is up and the `dsh` source is enabled:
 
 ```bash
-curl -s "http://127.0.0.1:27422/event?state=working&source=dsh"
+curl -s "http://127.0.0.1:31820/event?state=working&source=dsh"
 ```
 
 `{"ok":true,...}` means the bridge accepts events for this source. A `400` means `dsh` is not enabled in Blobo yet — enable the source and bind a pet to its slot first.
@@ -100,7 +100,7 @@ Then run any task in DSH that uses a tool: the pet starts walking, stops on an a
 
 ## Safety
 
-- The plugin only talks to `127.0.0.1:27422`; it never contacts a remote host.
+- The plugin only talks to `127.0.0.1:31820`; it never contacts a remote host.
 - Requests are fire-and-forget with a 350ms timeout. Failures are swallowed, so a closed Blobo can never block or slow down DSH.
 - Only three fields are sent: `state`, `source` (`dsh`), and `project` (a short folder name used for logging).
 

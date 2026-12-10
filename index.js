@@ -3,7 +3,7 @@ import http from 'node:http';
 export const name = 'blobo-dsh';
 export const inject = [];
 
-const DEFAULT_PORT = 27422;
+const DEFAULT_PORT = 31820;
 const HEARTBEAT_MS = 25000;
 
 function resolvePort(config) {
