@@ -1,4 +1,3 @@
-# Registers the Blobo bridge plugin inside the DeepSeek Harness plugin layer.
 - insert:
     - id: blobo-dsh
       name: 'blobo-dsh'

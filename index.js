@@ -1,25 +1,3 @@
-// Native Cordis plugin for DeepSeek Harness (DSH).
-// Subscribes to `session/event` / `session/disposed` and POSTs the agent state
-// to the local Blobo bridge (agent/agent_bridge.gd, POST /event).
-// Zero dependencies, fire-and-forget: when Blobo is closed or restarting the
-// request is dropped silently, so DSH is never blocked or disturbed.
-//
-// Only state / source / project are reported; bubble text is mapped by the bridge.
-//
-// Install:
-//   - GitHub: Plugins -> Add plugin -> https://github.com/zhouyao/dsh-plugin-blobo
-//   - Local tarball: Plugins -> Add plugin -> point it at blobo-dsh.tgz
-//   - Manual: copy package.json + cordis.patch.yml + index.js into the profile's plugin directory
-// Port: config.port ?? BLOBO_PORT ?? 27422.
-//
-// State mapping (same verified event types as the KuroCat DSH plugin):
-//   turn/start -> thinking
-//   tool/call -> working (ask-user tools -> waiting)
-//   tool/result -> data.error -> error, otherwise back to working/thinking
-//   approval/asked -> waiting; approval/decided -> restore
-//   turn/end -> blocked -> waiting / aborted -> idle / completed -> done / other -> error
-//   session/disposed -> idle and cleanup
-
 import http from 'node:http';
 
 export const name = 'blobo-dsh';
@@ -54,7 +32,6 @@ function postEvent(port, payload) {
     req.on('timeout', () => req.destroy());
     req.end(body);
   } catch {
-    // Blobo is offline or restarting: stay silent and never disturb DSH.
   }
 }
 
@@ -166,8 +143,6 @@ export function apply(ctx, config = {}) {
       case 'step/start':
       case 'assistant/chunk':
       case 'assistant/message': {
-        // thinking heartbeat throttle: skip re-sending the same state within 25s
-        // (the bridge dedupes as well; this only saves POSTs).
         if (!rec.turnActive || rec.openTools.size > 0 || rec.waitingApprovalId) return;
         if (rec.lastStatus === 'thinking' && Date.now() - rec.lastSentAt < HEARTBEAT_MS) return;
         emitFor(rec, 'thinking');
@@ -255,8 +230,6 @@ export function apply(ctx, config = {}) {
     } catch {}
   }, { global: true });
 
-  // Heartbeat: repost the last active state during long reasoning or slow commands,
-  // so the Blobo 120s waiting / 600s walking fallbacks never retire the pet mid-task.
   const heartbeat = setInterval(() => {
     const now = Date.now();
     for (const rec of sessions.values()) {
